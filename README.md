@@ -1,6 +1,6 @@
 # System Design Cheatsheet
 
-Short notes for system design interviews: the 45-minute plan, the numbers to know, the building blocks with their default answers, and the classic problems. Each section links to a full explanation with diagrams and follow-up questions on [systemdesigncall.com](https://systemdesigncall.com/system-design-interview).
+Short notes for system design interviews, with hand-drawn diagrams: the 45-minute plan, the numbers to know, the building blocks with their default answers, and the classic problems. Each section links to a full explanation with diagrams and follow-up questions on [systemdesigncall.com](https://systemdesigncall.com/system-design-interview).
 
 ## Contents
 
@@ -122,6 +122,8 @@ In the deep dives, for each topic: state the problem precisely, give two or thre
 - Adding or removing a node moves ~1/N of the keys, versus almost all with `hash(key) mod N`.
 - Virtual nodes even out the load; copies on the next nodes survive crashes.
 
+![App servers send each key to a hash ring of four cache nodes: about 1/N of the keys move when a node is added, about 100 virtual nodes each for even load, and each key is copied to the next 2 nodes clockwise.](images/consistent-hashing-7.png)
+
 → [Consistent hashing, explained](https://systemdesigncall.com/learn/consistent-hashing)
 
 ### WebSockets vs long polling vs SSE
@@ -142,6 +144,8 @@ In the deep dives, for each topic: state the problem precisely, give two or thre
 - A timed-out request can't tell "never arrived" from "done, reply lost", so clients must retry, and retries are only safe when the operation is idempotent.
 - **Default answer:** idempotency keys on create/charge endpoints, deduplicating consumers behind at-least-once queues, retries with exponential backoff and jitter.
 
+![The client sends POST /charges with an idempotency key; the reply is lost; the client retries with the same key and the API returns the saved reply, so the card is charged once.](images/idempotency-lost-reply.png)
+
 → [Idempotency and retries, explained](https://systemdesigncall.com/learn/idempotency)
 
 ## Classic problems
@@ -150,6 +154,8 @@ In the deep dives, for each topic: state the problem precisely, give two or thre
 - 7-character base62 codes from a counter handed out in ranges (or a hash with collision checks); `code → long URL` in a key-value table.
 - Redirect with a 302 served from a cache; about 100 redirects per link created, so the read path is the design.
 - Click analytics go through a queue, off the redirect path.
+
+![Users reach stateless app servers through a load balancer. Redirects read the cache first and the links database only on a miss; new links take an id from a counter that hands out ranges and encode it in base62; each redirect drops a click event on a queue for analytics.](images/design-url-shortener-overview.png)
 
 → [URL shortener system design](https://systemdesigncall.com/problems/design-url-shortener)
 
