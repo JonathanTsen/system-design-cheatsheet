@@ -208,4 +208,4 @@ In the deep dives, for each topic: state the problem precisely, give two or thre
 
 Maintained by the team behind [System Design Interviewer](https://systemdesigncall.com), a voice and whiteboard mock interviewer for system design. Corrections and suggestions are welcome: open an issue or a pull request.
 
-Text licensed under [CC BY 4.0](LICENSE).
+© 2026 System Design Interviewer (systemdesigncall.com). Text and images licensed under [CC BY 4.0](LICENSE): share and adapt freely, with credit and a link back.
